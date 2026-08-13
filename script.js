@@ -13,9 +13,15 @@ if (menuIcon && navLinks) {
 // ================= CLOSE MOBILE MENU =================
 
 document.querySelectorAll(".nav-links a").forEach(function (link) {
+
     link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
+
+        if (navLinks) {
+            navLinks.classList.remove("show");
+        }
+
     });
+
 });
 
 
@@ -46,7 +52,9 @@ window.addEventListener("scroll", function () {
 
         link.classList.remove("active");
 
-        if (link.getAttribute("href") === "#" + currentSection) {
+        if (
+            link.getAttribute("href") === "#" + currentSection
+        ) {
             link.classList.add("active");
         }
 
@@ -59,15 +67,19 @@ window.addEventListener("scroll", function () {
 
 const backToTop = document.getElementById("backToTop");
 
-window.addEventListener("scroll", function () {
+if (backToTop) {
 
-    if (window.scrollY > 500) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
-    }
+    window.addEventListener("scroll", function () {
 
-});
+        if (window.scrollY > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+}
 
 
 // ================= SMOOTH SCROLL =================
@@ -110,55 +122,61 @@ if (contactForm) {
 
         event.preventDefault();
 
-        const nameInput = contactForm.querySelector(
-            'input[placeholder="Your Name"]'
-        );
+        const nameInput =
+            contactForm.querySelector('input[placeholder="Your Name"]');
 
-        const emailInput = contactForm.querySelector(
-            'input[placeholder="Your Email"]'
-        );
+        const emailInput =
+            contactForm.querySelector('input[placeholder="Your Email"]');
 
-        const subjectInput = contactForm.querySelector(
-            'input[placeholder="Subject"]'
-        );
+        const subjectInput =
+            contactForm.querySelector('input[placeholder="Subject"]');
 
-        const messageInput = contactForm.querySelector(
-            "textarea"
-        );
+        const messageInput =
+            contactForm.querySelector("textarea");
+
 
         const name = nameInput.value.trim();
         const email = emailInput.value.trim();
         const subject = subjectInput.value.trim();
         const message = messageInput.value.trim();
 
+
         if (!name || !email || !subject || !message) {
+
             alert("Please fill in all the fields.");
+
             return;
         }
+
 
         const emailPattern =
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+
         if (!emailPattern.test(email)) {
+
             alert("Please enter a valid email address.");
+
             return;
         }
 
+
         const myEmail = "pnivetha25@jnn.edu.in";
 
-        const mailSubject =
-            encodeURIComponent(
-                subject + " - Portfolio Contact"
-            );
 
-        const mailBody =
-            encodeURIComponent(
-                "Hello Nivetha,\n\n" +
-                "Name: " + name + "\n" +
-                "Email: " + email + "\n\n" +
-                "Message:\n" +
-                message
-            );
+        const mailSubject = encodeURIComponent(
+            subject + " - Portfolio Contact"
+        );
+
+
+        const mailBody = encodeURIComponent(
+            "Hello Nivetha,\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n\n" +
+            "Message:\n" +
+            message
+        );
+
 
         const mailtoLink =
             "mailto:" +
@@ -167,6 +185,7 @@ if (contactForm) {
             mailSubject +
             "&body=" +
             mailBody;
+
 
         window.location.href = mailtoLink;
 
@@ -180,7 +199,7 @@ if (contactForm) {
 // ================= EXTERNAL LINKS =================
 
 const socialLinks = document.querySelectorAll(
-    '.social-links a, .footer-social a, .contact-item a, .project-btn'
+    ".social-links a, .footer-social a, .contact-item a, .project-btn"
 );
 
 socialLinks.forEach(function (link) {
@@ -189,11 +208,15 @@ socialLinks.forEach(function (link) {
 
     if (
         href &&
-        href.startsWith("http") &&
-        !href.includes("yourmail@example.com")
+        href.startsWith("http")
     ) {
+
         link.setAttribute("target", "_blank");
-        link.setAttribute("rel", "noopener noreferrer");
+        link.setAttribute(
+            "rel",
+            "noopener noreferrer"
+        );
+
     }
 
 });
@@ -201,9 +224,8 @@ socialLinks.forEach(function (link) {
 
 // ================= EMAIL LINKS =================
 
-const emailLinks = document.querySelectorAll(
-    'a[href^="mailto:"]'
-);
+const emailLinks =
+    document.querySelectorAll('a[href^="mailto:"]');
 
 emailLinks.forEach(function (link) {
 
@@ -219,20 +241,23 @@ emailLinks.forEach(function (link) {
 });
 
 
-// ================= LINKEDIN LINKS =================
+// ================= LINKEDIN =================
 
 const linkedinURL =
     "https://www.linkedin.com/in/nivetha-p-a7b886396/";
 
+
 const linkedinLinks = document.querySelectorAll(
-    '.social-links a[href="#"], .footer-social a[href="#"], .contact-item a[href="#"]'
+    ".social-links a, .footer-social a, .contact-item a"
 );
+
 
 linkedinLinks.forEach(function (link) {
 
-    const icon = link.querySelector(
-        ".fa-linkedin-in, .fa-linkedin"
-    );
+    const icon =
+        link.querySelector(
+            ".fa-linkedin-in, .fa-linkedin"
+        );
 
     if (icon) {
 
@@ -261,13 +286,13 @@ linkedinLinks.forEach(function (link) {
 const githubURL =
     "https://github.com/Nivetha20052008";
 
+
 document.querySelectorAll(
-    '.social-links a, .footer-social a, .contact-item a'
+    ".social-links a, .footer-social a, .contact-item a"
 ).forEach(function (link) {
 
-    const githubIcon = link.querySelector(
-        ".fa-github"
-    );
+    const githubIcon =
+        link.querySelector(".fa-github");
 
     if (githubIcon) {
 
@@ -308,11 +333,17 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
         icon &&
         icon.classList.contains("fa-github");
 
+
     if (!isLinkedIn && !isGitHub) {
 
-        link.addEventListener("click", function (event) {
-            event.preventDefault();
-        });
+        link.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+            }
+        );
 
     }
 
@@ -326,7 +357,9 @@ window.addEventListener("load", function () {
     if (window.location.hash) {
 
         const target =
-            document.querySelector(window.location.hash);
+            document.querySelector(
+                window.location.hash
+            );
 
         if (target) {
 
